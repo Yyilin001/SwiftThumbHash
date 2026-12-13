@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  macos-and-ios:
+    name: macOS & iOS Simulator
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Swift tests (Debug)
+        run: swift test
+      - name: Run Swift tests (Release)
+        run: swift test -c release
+      - name: Build for iOS Simulator
+        run: xcodebuild -scheme SwiftThumbHash -destination "generic/platform=iOS Simulator" build
+
+  linux:
+    name: Linux (Swift 6.0)
+    runs-on: ubuntu-latest
+    container:
+      image: swift:6.0-jammy
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Swift tests on Linux
+        run: swift test
+      - name: Run Swift tests on Linux (Release)
+        run: swift test -c release
